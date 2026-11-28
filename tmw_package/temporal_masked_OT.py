@@ -66,22 +66,6 @@ class TemporalMaskedWasserstein(object):
             eps = 1e-10
             fx /= (fx[-1] + eps)
             fy /= (fy[-1] + eps)
-        # mask matrix type 3: type 2 weighted by N/i (emphasizes earlier points)
-        elif mask_type == 3:
-            Cs = np.linalg.norm(xs[:-1] - xs[1:], axis=1)
-            Ct = np.linalg.norm(xt[:-1] - xt[1:], axis=1)
-            fx = np.concatenate(([0], np.cumsum(Cs)))
-            fy = np.concatenate(([0], np.cumsum(Ct)))
-            eps = 1e-10
-            fx /= (fx[-1] + eps)
-            fy /= (fy[-1] + eps)
-            # Apply N/i weighting (i is 1-based index)
-            N_xs = len(xs)
-            N_xt = len(xt)
-            weight_xs = N_xs / np.arange(1, N_xs + 1, dtype=float)
-            weight_xt = N_xt / np.arange(1, N_xt + 1, dtype=float)
-            fx = fx * weight_xs
-            fy = fy * weight_xt
         else:
             raise ValueError(f"Unsupported mask_type: {mask_type}")
             
